@@ -1,5 +1,5 @@
-#BeamAppCompatActivity
-最基本的双向注入Activity。  
+#BeamAppCompatActivity&BeamFragment
+最基本的双向注入Activity与Fragment。其他的均为在此基础上的拓展。   
 **需要填上Presenter泛型与Presenter的注解**
 
     @RequiresPresenter(QuestionPresenter.class)
@@ -17,4 +17,3 @@ Activity在很多情况下会意外退出。比如反转屏幕，内存不足。
 
     public void preCreatePresenter(){
     } 
-
