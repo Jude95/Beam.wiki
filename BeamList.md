@@ -8,14 +8,15 @@ BeamListFragment  &  BeamListFragmentPresenter
 EasyRecyclerView的思想特性用法请看它的readme。不再介绍。  
 他将Adapter与ViewHolder解耦合。导致Adapter纯粹沦为一个处理逻辑的类。正好放进Presenter。而ViewHolder则由View提供。
 视图中的itemView列表与Adapter的数据列表一一对应。这恰恰类似MVVM的双向绑定。后面只需在presenter里增删Adapter里的数据不用关心View层。 
-[list]()
+![list]()
 
 ##API
 **Activity&Fragment**  
-2个面向Presenter的接口  
+两个面向Presenter的接口  
 1. `stopRefresh()`停止刷新(仅UI)  
 2. `showError()`显示全屏的加载错误页面  
-
+ 
+三个回调  
 3.
 
     public int getLayout(){
