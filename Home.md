@@ -7,6 +7,22 @@ model — 数据层，在APP启动时初始化所有model，并提供一个处�
 
 ##使用  
 `compile 'com.jude:beam:2.0.5'`  
+在你的自定义Application中加入 `Beam.init(this);`  
+让你的Activity都继承于  
+`BeamAppCompatActivity`  
+`BeamBaseActivity`  
+`BeamListActivity`  
+`BeamDataActivity`  
+  
+
+Fragment都继承于  
+`BeamFragment`  
+`BeamListFragment`  
+中的一个。  
+
+Presenter都继承于`Presenter`  
+Model都继承于`AbsModel`  
+
 
 ##重复依赖
 本库已经依赖了下面的库，请注意重复依赖的问题  
