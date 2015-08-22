@@ -15,7 +15,7 @@ view 层主要负责：
 2. 将事件交由presenter处理。
 
 如图示，里面的activity，presenter，model均为例子：  
-![mvp]()
+![mvp](https://raw.githubusercontent.com/Jude95/Beam/master/image/mvp.png)
 
 图中的箭头表示通信。通信有同步与异步2中方式。而model层对于数据的处理大部分是耗时操作。  
 对于异步通信。主要有回调与订阅2种方式。  
