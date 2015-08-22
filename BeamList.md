@@ -40,7 +40,7 @@ EasyRecyclerView的思想特性用法请看它的readme。不再介绍。
 一定不要用一个ViewHolder控制显示2套UI。分成2个ViewHolder写。在这里根据position区分不同的View类型。在getViewHolder中根据传入的viewtype返回不同的ViewHolder。
 
 
-**Presenter**
+**Presenter**  
 在View层开启了下拉刷新和加载更多后。Presenter的这2个方法就在相应事件开始时被回调。在这里去进行你的数据加载。
 
     @Override
