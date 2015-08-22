@@ -1,4 +1,4 @@
-最基本的双向注入Activity与Fragment。其他的均为在此基础上的拓展。   
+最基本的双向注入Activity与Fragment。无任何其他任何功能。建议使用本类的拓展类。   
 **需要填上Presenter泛型与Presenter的注解**
 
     @RequiresPresenter(QuestionPresenter.class)
