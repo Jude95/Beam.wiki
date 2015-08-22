@@ -123,6 +123,7 @@ EasyRecyclerView的思想特性用法请看它的readme。不再介绍。
     }
 
 **Presenter**
+
     public class QuestionPresenter extends BeamListActivityPresenter<QuestionActivity,Question> {
         int page;
         @Override
