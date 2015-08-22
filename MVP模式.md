@@ -20,6 +20,8 @@ view 层主要负责：
 图中的箭头表示通信。通信有同步与异步2中方式。而model层对于数据的处理大部分是耗时操作。  
 对于异步通信。主要有回调与订阅2种方式。  
 ###示例
+分包  
+![pakeage](https://raw.githubusercontent.com/Jude95/Beam/master/image/mvp_pakage.png)
 View部分
 
     @RequiresPresenter(UserLoginPresenter.class)//注入presenter
