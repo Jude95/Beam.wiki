@@ -12,7 +12,9 @@
 Activity在很多情况下会意外退出。比如反转屏幕，内存不足。这不应该影响Presenter的存在。所以一个静态类PresenterMananger也会报持presenter引用。当Activity意外销毁时。Presenter不会被回收，当Activity被还原时会根据在savedInstanceState中存的PresenterID找到自己对应的presenter。重新绑定。  
 而当Activity主动销毁时。PresenterMananger也会释放对presenter的引用。Presenter与Activity都会被回收。
 
-增加一个生命周期，在创建Presenter之前调用。不建议使用。
+##生命周期注入
+对于比如友盟等SDK会要求生命周期统计(在所有Activity的`onResume()``onPause()`添加代码)。如果你想用一个顶级Activity来代理所有Activity。在这个框架里有众多类型Activity不太容易实现。所以有了`ActivityLifeCycleDelegate`这个类.  
+`Beam.registerActivityLifetCyclerDelegate(YourActivityLifeCycleDelegate.class)`
+一旦你填写了你的Delegate的class。每个Activity都会持有你的Delegate实例。并在相应的生命周期回调你的方法。  
+在你的`ActivityLifeCycleDelegate`中使用`getContext()`获取Context。
 
-    public void preCreatePresenter(){
-    } 
