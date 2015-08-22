@@ -11,7 +11,7 @@ model — 数据层，在APP启动时初始化所有model，并提供一个处�
 在你的自定义Application中加入 `Beam.init(this);`  
 让你的Activity都继承于  
 [`BeamAppCompatActivity`](https://github.com/Jude95/Beam/wiki/BeamAppCompatActivity&BeamFragment)  
-`BeamBaseActivity`  
+[`BeamBaseActivity`](https://github.com/Jude95/Beam/wiki/BeamBaseActivity)  
 `BeamListActivity`  
 `BeamDataActivity`  
   
