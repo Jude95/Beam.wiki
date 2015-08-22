@@ -17,7 +17,7 @@ model — 数据层，在APP启动时初始化所有model，并提供一个处�
   
 
 Fragment都继承于  
-`BeamFragment`  
+[`BeamFragment`](https://github.com/Jude95/Beam/wiki/BeamAppCompatActivity&BeamFragment)    
 `BeamListFragment`  
 中的一个。  
 
