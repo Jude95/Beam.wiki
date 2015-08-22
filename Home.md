@@ -17,4 +17,5 @@ model — 数据层，在APP启动时初始化所有model，并提供一个处�
     compile 'io.reactivex:rxandroid:0.25.0'
 
 ##MVP模式
-MVP模式在Android开发中的使用越来越流行，它十分适合Android。能让你的代码更加优雅，易于管理。如果还不了解可以先学习下。
+MVP模式在Android开发中的使用越来越流行，它十分适合Android。能让你的代码更加优雅，易于管理。。
+最好先看看[本框架对MVP的理解](https://github.com/Jude95/Beam/wiki/MVP%E6%A8%A1%E5%BC%8F)。
