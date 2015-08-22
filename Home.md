@@ -21,7 +21,7 @@ Fragment都继承于
 `BeamListFragment`  
 中的一个。  
 
-Presenter都继承于`Presenter`  
+Presenter都继承于[`Presenter`](https://github.com/Jude95/Beam/wiki/Presenter)  
 Model都继承于`AbsModel`  
 
 
