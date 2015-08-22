@@ -1,4 +1,4 @@
-BeamBaseActivity是对BeamAppCompatActivity的功能拓展。  
+BeamBaseActivity是对BeamAppCompatActivity的功能拓展。所以建议使用BeamBaseActivity及下面2个模板型拓展  
 
 ##视图拓展
 
