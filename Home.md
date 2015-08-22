@@ -22,7 +22,7 @@ Fragment都继承于
 中的一个。  
 
 Presenter都继承于[`Presenter`](https://github.com/Jude95/Beam/wiki/Presenter)  
-Model都继承于`AbsModel`  
+Model都继承于[`AbsModel`](https://github.com/Jude95/Beam/wiki/Model)  
 
 
 ##重复依赖
