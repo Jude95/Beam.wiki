@@ -1,4 +1,3 @@
-#BeamAppCompatActivity&BeamFragment
 最基本的双向注入Activity与Fragment。其他的均为在此基础上的拓展。   
 **需要填上Presenter泛型与Presenter的注解**
 
