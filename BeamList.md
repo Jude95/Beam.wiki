@@ -1,12 +1,13 @@
-BeamListActivity&BeamListActivityPresenter &   
-BeamListFragment&BeamListFragmentPresenter  
-列表Activity与Fragment模板。类MVVM模式。  
+BeamListActivity  &  BeamListActivityPresenter  &   
+BeamListFragment  &  BeamListFragmentPresenter  
+
+列表形式的Activity与Fragment模板。类MVVM模式。  
 
 ##RecyclerView&ViewHolder
 先忽略历史中的ListView。本框架采用了[EasyRecyclerView](https://github.com/Jude95/EasyRecyclerView)来实现列表界面。  
 EasyRecyclerView的思想特性用法请看它的readme。不再介绍。  
 他将Adapter与ViewHolder解耦合。导致Adapter纯粹沦为一个处理逻辑的类。正好放进Presenter。而ViewHolder则由View提供。
-视图中的itemView列表与Adapter的数据列表一一对应。这恰恰类似MVVM的双向绑定。后面只需在presenter里增删Adapter里的数据不用关心View层。
+视图中的itemView列表与Adapter的数据列表一一对应。这恰恰类似MVVM的双向绑定。后面只需在presenter里增删Adapter里的数据不用关心View层。 
 [list]()
 
 ##API
