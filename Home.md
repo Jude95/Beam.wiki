@@ -12,13 +12,13 @@ model — 数据层，在APP启动时初始化所有model，并提供一个处�
 让你的Activity都继承于  
 [`BeamAppCompatActivity`](https://github.com/Jude95/Beam/wiki/BeamAppCompatActivity&BeamFragment)  
 [`BeamBaseActivity`](https://github.com/Jude95/Beam/wiki/BeamBaseActivity)  
-`BeamListActivity`  
+[`BeamListActivity`](https://github.com/Jude95/Beam/wiki/BeamList)  
 `BeamDataActivity`  
   
 
 Fragment都继承于  
 [`BeamFragment`](https://github.com/Jude95/Beam/wiki/BeamAppCompatActivity&BeamFragment)    
-`BeamListFragment`  
+[`BeamListFragment`](https://github.com/Jude95/Beam/wiki/BeamList)  
 中的一个。  
 
 Presenter都继承于[`Presenter`](https://github.com/Jude95/Beam/wiki/Presenter)  
