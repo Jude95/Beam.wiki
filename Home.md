@@ -1,6 +1,5 @@
 #Beam——MVP模式的快速开发框架
-***
-Beam 是一套基于MVP的快速开发框架。提供包含众多功能，相互协作的Activity，Fragment，Presenter，Model等父类，定义了一套开发规范。完成APP开发过程中大量繁琐工作。  
+Beam 是一套基于MVP模式的快速开发框架。定义了一套开发规范。并提供了基于这套规范的Activity，Fragment，Presenter，Model等父类及控件和API等，完成APP开发过程中大量繁琐工作。  
 主要包含3部分：  
 ui — Presenter与View层的双向注入。管理了Activity与Presenter的引用关系。让Presenter来控制Activity的显示。  
 expansion — 包含了对ui层的一系列拓展功能。并提供了数据展示及数据列表展示的开发模版。  
@@ -17,4 +16,5 @@ model — 数据层，在APP启动时初始化所有model，并提供一个处�
     compile 'com.afollestad:material-dialogs:0.7.5.5'
     compile 'io.reactivex:rxandroid:0.25.0'
 
-
+##MVP模式
+MVP模式在Android开发中的使用越来越流行，它十分适合Android。能让你的代码更加优雅，易于管理。如果还不了解可以先学习下。
