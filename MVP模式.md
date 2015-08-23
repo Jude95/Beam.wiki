@@ -1,15 +1,15 @@
 #MVP模式
 mvp模式将APP的代码分为三层。 
-###model - 数据层  
+##model - 数据层  
 model层主要负责：  
 1. 从网络，数据库，文件，传感器，第三方读写数据。  
 2. 对外部的数据类型进行解析转换为APP内部数据交由上层处理。  
 3. 对数据的临时存储，管理协调上层数据请求。  
-###presenter - UI逻辑处理层  
+##presenter - UI逻辑处理层  
 presenter 层主要负责：  
 1. 对UI的各种触发事件进行相应处理。转化为数据操作。交由model层处理。  
 2. 对model层响应的数据进行消化。修改UI。    
-###view - UI显示层  
+##view - UI显示层  
 view 层主要负责：  
 1. 在presenter的控制下显示UI。  
 2. 将事件交由presenter处理。
@@ -19,10 +19,10 @@ view 层主要负责：
 
 图中的箭头表示通信。通信有同步与异步2中方式。而model层对于数据的处理大部分是耗时操作。  
 对于异步通信。主要有回调与订阅2种方式。  
-###示例
-分包  
+##示例
+###分包  
 ![pakeage](https://raw.githubusercontent.com/Jude95/Beam/master/image/mvp_pakage.png)  
-View部分
+###View部分
 
     @RequiresPresenter(UserLoginPresenter.class)//注入presenter
     public class UserLoginActivity extends BaseActivity<UserLoginPresenter>{
@@ -98,7 +98,7 @@ View部分
     
     }
 
-Presenter部分
+###Presenter部分
 
     public class UserLoginPresenter extends BasePresenter<UserLoginActivity>{
         private static final int REGISTER = 1243;
@@ -150,7 +150,7 @@ Presenter部分
         }
     }
 
-Model部分
+###Model部分
 
     public class UserModel extends AbsModel {
         public static UserModel getInstance() {
