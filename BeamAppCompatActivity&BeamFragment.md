@@ -17,7 +17,8 @@ Activity在很多情况下会意外退出。比如反转屏幕，内存不足。
 **解决方式**  
 将你需要将执行的操作注入到每个Activity的生命周期中。  
 先自己实现`ActivityLifeCycleDelegate`这个类.在里面有Activity的大部分回调。  
-!(life)[]
+![life](https://raw.githubusercontent.com/Jude95/Beam/master/image/activity_life.png)  
+
 `Beam.registerActivityLifetCyclerDelegate(MineActivityLifeCycleDelegate.class)`  
 一旦你填写了你的Delegate的class。每个Activity都会持有你的Delegate实例。并在相应的生命周期回调你的方法。  
 在你的`ActivityLifeCycleDelegate`中使用`getContext()`获取Context。  
