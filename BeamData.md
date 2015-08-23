@@ -11,6 +11,5 @@ BeamDataFragment  &  BeamDataFragmentPresenter
 
 **Presenter**  
 `void publishObject(M data)`加载完数据后发布数据。内部使用Rx订阅实现发布。可多次调用。如果发布时View没有注册。会等到View注册时再发布。
-
 `void publishError(Throwable e)`发布错误，同上。
 
