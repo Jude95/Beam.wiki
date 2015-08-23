@@ -13,8 +13,33 @@ Activity在很多情况下会意外退出。比如反转屏幕，内存不足。
 而当Activity主动销毁时。PresenterMananger也会释放对presenter的引用。Presenter与Activity都会被回收。
 
 ##生命周期注入
-对于比如友盟等SDK会要求生命周期统计(在所有Activity的`onResume()``onPause()`添加代码)。如果你想用一个顶级Activity来代理所有Activity。在这个框架里有众多类型Activity不太容易实现。所以有了`ActivityLifeCycleDelegate`这个类.  
-`Beam.registerActivityLifetCyclerDelegate(YourActivityLifeCycleDelegate.class)`
+对于比如友盟数据统计等SDK会要求生命周期统计(在所有Activity的`onResume()``onPause()`添加代码)。如果你想用一个顶级Activity来代理所有Activity。在这个框架里有众多类型Activity不太容易实现。  
+**解决方式**  
+将你需要将执行的操作注入到每个Activity的生命周期中。  
+先自己实现`ActivityLifeCycleDelegate`这个类.在里面有Activity的大部分回调。  
+!(life)[]
+`Beam.registerActivityLifetCyclerDelegate(MineActivityLifeCycleDelegate.class)`  
 一旦你填写了你的Delegate的class。每个Activity都会持有你的Delegate实例。并在相应的生命周期回调你的方法。  
 在你的`ActivityLifeCycleDelegate`中使用`getContext()`获取Context。
+**示例**  
 
+    public class MineActivityLifeCycleDelegate extends ActivityLifeCycleDelegate {
+    
+        @Override
+        protected void onCreate(Bundle savedInstanceState) {
+            super.onCreate(savedInstanceState);
+            JUtils.Log("onPause"+getContext().getClass().getName());
+        }
+    
+        @Override
+        protected void onPause() {
+            super.onPause();
+            JUtils.Log("onPause");
+        }
+    
+        @Override
+        protected void onResume() {
+            super.onResume();
+            JUtils.Log("onResume");
+        }
+    }
