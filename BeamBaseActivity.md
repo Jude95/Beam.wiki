@@ -45,6 +45,10 @@ BeamBaseActivity对ContentView多加了一层视图拓展层(mContentParent)。�
 如果你使用了Toolbar。将他的id设为`toolbar`。然后你将不用再setSupportActionBar()。会自动处理，设置为可返回，并处理返回事件。如果你不需要返回按钮,调用`getSupportActionBar().setDisplayHomeAsUpEnabled(false);`取消即可。如果你没使用Toolbar。也不会有什么影响。
 
 ##findViewByid的便捷写法
-`Toolbar toolbar = (Toolbar) findViewById(R.id.toolbar);` 等同于 `Toolbar toolbar = $(R.id.toolbar)`  
+`Toolbar toolbar = (Toolbar) findViewById(R.id.toolbar);`
+等同于
+`Toolbar toolbar = $(R.id.toolbar)`  
 
-`Toolbar toolbar = (Toolbar) view.findViewById(R.id.toolbar);` 等同于 `Toolbar toolbar = $(view,R.id.toolbar)`  
+`Toolbar toolbar = (Toolbar) view.findViewById(R.id.toolbar);`
+等同于
+`Toolbar toolbar = $(view,R.id.toolbar)`  
