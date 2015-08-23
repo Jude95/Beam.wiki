@@ -4,7 +4,7 @@ BeamDataFragment  &  BeamDataFragmentPresenter
 数据模型式的Activity与Fragment模板。类MVVM模式。
 
 ##API
-**Activity&Fragment
+**Activity&Fragment**
 重写一下2个方法：  
 `public void setData(M data){}`数据加载成功时回调。根据数据刷新UI。  
 `public void setError(Throwable e){}`数据加载失败时的回调。修改UI。
