@@ -5,13 +5,14 @@ BeamListFragment  &  BeamListFragmentPresenter
 
 ##RecyclerView&ViewHolder
 先忽略历史中的ListView。本框架采用了[EasyRecyclerView](https://github.com/Jude95/EasyRecyclerView)来实现列表界面。  
-EasyRecyclerView的思想特性用法请看它的readme。不再介绍。  
-他将Adapter与ViewHolder解耦合。导致Adapter纯粹沦为一个处理逻辑的类。正好放进Presenter。而ViewHolder则由View提供。
-视图中的itemView列表与Adapter的数据列表一一对应。这恰恰类似MVVM的双向绑定。后面只需在presenter里增删Adapter里的数据不用关心View层。 
+EasyRecyclerView的思想特性用法请看它的[README](https://github.com/Jude95/EasyRecyclerView/blob/master/README.md)。不再介绍。  
+它将Adapter与ViewHolder解耦合，使Adapter成为一个处理逻辑的类，正好放进Presenter。而ViewHolder则由View提供。
+视图中的ItemView列表与Adapter的数据列表一一对应，这恰恰类似MVVM的双向绑定。后面只需在presenter里增删数据交给Adapter不用关心View层。 
 ![list](https://raw.githubusercontent.com/Jude95/Beam/master/image/list.png)
 
 ##API
-**Activity&Fragment**  
+**Activity&Fragment** 
+ 
 两个面向Presenter的接口  
 1. `stopRefresh()`停止刷新(仅UI)  
 2. `showError()`显示全屏的加载错误页面  
@@ -30,7 +31,7 @@ EasyRecyclerView的思想特性用法请看它的readme。不再介绍。
         return new ListConfig();
     }
 返回页面的设置。ListConfig提供了大量的自定义属性。并支持链式调用。在这里设置整个页面的配置。  
-最主要的就是`setRefreshAble(true)`（是否开启下拉刷新）`setLoadmoreAble(true)`（是否开启加载更多）`setNoMoreAble(true)`（是否显示没有更多）这3个设置。其他的设置。太多难写看函数名猜吧。。
+最主要的就是`setRefreshAble(true)`（是否开启下拉刷新）`setLoadmoreAble(true)`（是否开启加载更多）`setNoMoreAble(true)`（是否显示没有更多）这3个设置。其他的设置太多,,看函数名猜吧。。
 
 5.
 
