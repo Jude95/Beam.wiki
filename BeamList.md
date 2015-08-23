@@ -13,11 +13,11 @@ EasyRecyclerView的思想特性用法请看它的[README](https://github.com/Jud
 ##API
 **Activity&Fragment** 
  
-两个面向Presenter的接口  
+###两个面向Presenter的接口  
 1. `stopRefresh()`停止刷新(仅UI)  
 2. `showError()`显示全屏的加载错误页面  
  
-三个回调  
+###三个回调  
 3.
 
     public int getLayout(){
