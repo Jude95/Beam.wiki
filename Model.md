@@ -1,5 +1,6 @@
 Model层主要负责数据的获取，管理。面向上层提供数据存取。  
 AbsModel 是所有Model的父类，为model提供初始化的机会。与一个后台处理线程交互的入口。  
+
 **在mainifests里注册Model**
 在application的节点下加入：
 
