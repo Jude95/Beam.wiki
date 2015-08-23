@@ -31,4 +31,4 @@ Presenter与View一一对应。负责处理View的逻辑与数据。
         }
     }
 
-在任意地方都可以调用`getView()`来获取对于的Activity。
+在任意地方都可以调用`getView()`来获取对应的Activity。
