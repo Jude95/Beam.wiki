@@ -20,7 +20,7 @@ Activity在很多情况下会意外退出。比如反转屏幕，内存不足。
 !(life)[]
 `Beam.registerActivityLifetCyclerDelegate(MineActivityLifeCycleDelegate.class)`  
 一旦你填写了你的Delegate的class。每个Activity都会持有你的Delegate实例。并在相应的生命周期回调你的方法。  
-在你的`ActivityLifeCycleDelegate`中使用`getContext()`获取Context。
+在你的`ActivityLifeCycleDelegate`中使用`getContext()`获取Context。  
 **示例**  
 
     public class MineActivityLifeCycleDelegate extends ActivityLifeCycleDelegate {
