@@ -7,8 +7,7 @@ AbsModel 是所有Model的父类，为model提供初始化的机会。与一个�
 
         <meta-data
             android:name="MODEL"
-            android:value="
-            com.jude.beamdemo.model.QuestionModel"//你自己的包名加类名
+            android:value="com.jude.beamdemo.model.QuestionModel"//你自己的包名加类名
             />
 
 **请这样编写单例**
