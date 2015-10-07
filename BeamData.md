@@ -1,7 +1,7 @@
 BeamDataActivity  &  BeamDataActivityPresenter &
 BeamDataFragment  &  BeamDataFragmentPresenter
 
-数据模型式的Activity与Fragment模板。类MVVM模式。
+数据模型式的Activity与Fragment模板。类MVVM模式。支持Rx函数式调用。
 
 ##API
 **Activity&Fragment**
@@ -10,6 +10,10 @@ BeamDataFragment  &  BeamDataFragmentPresenter
 `public void setError(Throwable e){}`数据加载失败时的回调。修改UI。
 
 **Presenter**  
-`void publishObject(M data)`加载完数据后发布数据。内部使用Rx订阅实现发布。可多次调用。如果发布时View没有注册。会等到View注册时再发布。
+`void publishObject(M data)`手动发布数据。可多次调用。如果发布时View没有注册。会等到View注册时再发布。
 `void publishError(Throwable e)`发布错误，同上。
+
+**Rx订阅**
+BeamDataActivityPresenter实现了Observer<M>在任何地方都可以，当发布时会自动通知View层  
+`PlaceModel.getInstance().getPlaceDetail().subscribe(this);`   
 
