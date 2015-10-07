@@ -1,7 +1,9 @@
 BeamListActivity  &  BeamListActivityPresenter  &   
 BeamListFragment  &  BeamListFragmentPresenter  
 
-列表形式的Activity与Fragment模板。类MVVM模式。  
+列表形式的Activity与Fragment模板。  
+![list](https://raw.githubusercontent.com/Jude95/Beam/master/image/list_example.png)
+例如这样的列表界面。使用本模板即可将工作量简化到极致。
 
 ##RecyclerView&ViewHolder
 先忽略历史中的ListView。本框架采用了[EasyRecyclerView](https://github.com/Jude95/EasyRecyclerView)来实现列表界面。  
