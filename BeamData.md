@@ -13,7 +13,7 @@ BeamDataFragment  &  BeamDataFragmentPresenter
 `void publishObject(M data)`手动发布数据。可多次调用。如果发布时View没有注册。会等到View注册时再发布。
 `void publishError(Throwable e)`发布错误，同上。
 
-**Rx订阅**
+**Rx订阅**  
 BeamDataActivityPresenter实现了Observer<M>在任何地方都可以，当发布时会自动通知View层  
 `PlaceModel.getInstance().getPlaceDetail().subscribe(this);`   
 
