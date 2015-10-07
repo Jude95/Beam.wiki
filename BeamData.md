@@ -1,7 +1,10 @@
 BeamDataActivity  &  BeamDataActivityPresenter &
 BeamDataFragment  &  BeamDataFragmentPresenter
 
-数据模型式的Activity与Fragment模板。类MVVM模式。支持Rx函数式调用。
+数据模型式的Activity与Fragment模板。支持Rx函数式调用。
+
+![data](https://raw.githubusercontent.com/Jude95/Beam/master/image/data_example.png)  
+例。对于这样的数据展示页面。本模板能极大简化工作。
 
 ##API
 **Activity&Fragment**
