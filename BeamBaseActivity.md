@@ -23,12 +23,21 @@ BeamBaseActivity对ContentView多加了一层视图拓展层(mContentParent)。�
 `getExpansion().addCustomOverlayView(view)` `getExpansion().removeCustomOverlayView(view)`  
 
 ##Activity功能拓展
-`getExpansion()`返回一个功能拓展类。Activity对自身功能的拓展委托给`ViewExpansionDelegate`这个类实现。这个类的功能也会持续增加。`DefaultViewExpansionDelegate`是对这些拓展的默认实现。也允许自定义这些方法的实现。重写`createViewExpansionDelegate`方法来实现自定义功能拓展类。
+`getExpansion()`返回一个功能拓展类。Activity对自身功能的拓展委托给`ViewExpansionDelegate`这个类实现。这个类的功能也会持续增加。`DefaultViewExpansionDelegate`是对这些拓展的默认实现。也允许自定义这些方法的实现。重写`createViewExpansionDelegate`方法来为本Activity提供拓展类。
 
     @Override
     public ViewExpansionDelegate createViewExpansionDelegate() {
         return super.createViewExpansionDelegate();
     }
+
+通过Beam全局设置默认ViewExpansionDelegate：  
+
+    Beam.setViewExpansionDelegateProvider(new ViewExpansionDelegateProvider() {
+                    @Override
+                    public ViewExpansionDelegate createViewExpansionDelegate(BeamBaseActivity activity) {
+                        return new PaddingTopViewExpansion(activity);
+                    }
+                });
 
 已拓展这些功能：
 
