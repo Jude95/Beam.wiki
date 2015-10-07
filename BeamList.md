@@ -2,7 +2,7 @@ BeamListActivity  &  BeamListActivityPresenter  &
 BeamListFragment  &  BeamListFragmentPresenter  
 
 列表形式的Activity与Fragment模板。  
-![list](https://raw.githubusercontent.com/Jude95/Beam/master/image/list_example.png)
+![list](https://raw.githubusercontent.com/Jude95/Beam/master/image/list_example.png)  
 例如这样的列表界面。使用本模板即可将工作量简化到极致。
 
 ##RecyclerView&ViewHolder
