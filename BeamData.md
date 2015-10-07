@@ -10,7 +10,7 @@ BeamDataFragment  &  BeamDataFragmentPresenter
 `public void setError(Throwable e){}`数据加载失败时的回调。修改UI。
 
 **Presenter**  
-`void publishObject(M data)`手动发布数据。可多次调用。如果发布时View没有注册。会等到View注册时再发布。
+`void publishObject(M data)`手动发布数据。可多次调用。如果发布时View没有注册。会等到View注册时再发布。  
 `void publishError(Throwable e)`发布错误，同上。
 
 **Rx订阅**  
