@@ -31,7 +31,8 @@ EasyRecyclerView的思想特性用法请看它的[README](https://github.com/Jud
         return new ListConfig();
     }
 返回页面的设置。ListConfig提供了大量的自定义属性。并支持链式调用。在这里设置整个页面的配置。  
-最主要的就是`setRefreshAble(true)`（是否开启下拉刷新）`setLoadmoreAble(true)`（是否开启加载更多）`setNoMoreAble(true)`（是否显示没有更多）这3个设置。其他的设置太多,,看函数名猜吧。。
+最主要的就是`setRefreshAble(true)`（是否开启下拉刷新）`setLoadmoreAble(true)`（是否开启加载更多）`setNoMoreAble(true)`（是否显示没有更多）这3个设置。其他的设置太多,,看函数名猜吧。。  
+`ListConfig.setDefaultListConfig(ListConfig config)`方法给全局设置默认的ListConfig。
 
 5.
 
@@ -54,6 +55,20 @@ EasyRecyclerView的思想特性用法请看它的[README](https://github.com/Jud
 
 
 数据加载返回后。调用`getAdapter()`即可获取到RecyclerArrayAdapter。然后这个Adapter任你处理。他的特性请去[EasyRecyclerView](https://github.com/Jude95/EasyRecyclerView)看看。
+
+**Rx订阅**  
+同样支持Rx订阅。`getRefreshSubscriber()`与`getMoreSubscriber()`返回2个Subscriber。只需将刷新与加载更多的返回绑定到对应的Subscriber即可自动处理一系列业务逻辑。如果使用了加载更多，会自动管理页数，从0开始。getCurPage()获取当前页数。  
+一定要使用**unsafeSubscribe**
+
+    @Override
+    public void onLoadMore() {
+        BlogModel.getInstance().getSeed(0,getCurPage()).unsafeSubscribe(getMoreSubscriber());
+    }
+
+    @Override
+    public void onRefresh() {
+        BlogModel.getInstance().getSeed(0,0).unsafeSubscribe(getRefreshSubscriber());
+    }
 
 ##示例
 **Activity**
@@ -126,50 +141,19 @@ EasyRecyclerView的思想特性用法请看它的[README](https://github.com/Jud
 **Presenter**
 
     public class QuestionPresenter extends BeamListActivityPresenter<QuestionActivity,Question> {
-        int page;
         @Override
         protected void onCreate(QuestionActivity view, Bundle savedState) {
             super.onCreate(view, savedState);
             onRefresh();
         }
     
-        //加载更多时的回调
-        @Override
+                @Override
         public void onLoadMore() {
-            QuestionModel.getInstance().getQuestionsFromServer(page, new DataCallback<QuestionResult>() {
-    
-                @Override
-                public void success(String info, QuestionResult data) {
-                    getAdapter().addAll(data.getQuestions());
-                    if (data.getTotalPage()-1 == page)getAdapter().stopMore();
-                    page++;
-                }
-    
-                @Override
-                public void error(String errorInfo) {
-                    JUtils.Log("onError:" + errorInfo);
-                    getAdapter().pauseMore();
-                }
-            });
+            QuestionModel.getInstance().getQuestions(getCurPage()).subscribe(getMoreSubscriber());
         }
-        //下拉刷新时的回调
+
         @Override
         public void onRefresh() {
-            QuestionModel.getInstance().getQuestionsFromServer(0, new DataCallback<QuestionResult>() {
-    
-                @Override
-                public void success(String info, QuestionResult data) {
-                    getAdapter().clear();
-                    getAdapter().addAll(data.getQuestions());
-                    if (data.getTotalPage()-1 == page)getAdapter().stopMore();
-                    page=1;
-                }
-    
-                @Override
-                public void error(String errorInfo) {
-                    getView().showError();//显示全屏的错误提示页面。
-                }
-    
-            });
+            QuestionModel.getInstance().getQuestions(0).unsafeSubscribe(getRefreshSubscriber());
         }
     }
