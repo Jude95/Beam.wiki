@@ -20,3 +20,68 @@ BeamDataFragment  &  BeamDataFragmentPresenter
 BeamDataActivityPresenter实现了Observer<M>在任何地方都可以，当发布时会自动通知View层  
 `PlaceModel.getInstance().getPlaceDetail().subscribe(this);`   
 
+##例子##
+Activity：
+
+        @RequiresPresenter(PlaceDetailPresenter.class)
+	public class PlaceDetailActivity extends BeamDataActivity<PlaceDetailPresenter, PlaceDetail> {
+	
+	    @InjectView(R.id.toolbar)
+	    Toolbar toolbar;
+	    @InjectView(R.id.picture)
+	    RollPagerView picture;
+	    @InjectView(R.id.score)
+	    ScoreView score;
+	    @InjectView(R.id.score_text)
+	    TextView scoreText;
+	    @InjectView(R.id.evaluate)
+	    TAGView evaluate;
+	    @InjectView(R.id.address)
+	    TextView address;
+	    @InjectView(R.id.fish_type)
+	    TextView fishType;
+	    @InjectView(R.id.tel)
+	    TextView tel;
+	    @InjectView(R.id.price)
+	    TextView price;
+	    @InjectView(R.id.content)
+	    TextView content;
+	    @InjectView(R.id.server)
+	    ExGridView server;
+	    TAGView commentCount;
+	    PictureAdapter adapter;
+	
+	    @Override
+	    protected void onCreate(Bundle savedInstanceState) {
+	        super.onCreate(savedInstanceState);
+	        setContentView(R.layout.place_activity_detail);
+	        getExpansion().showProgressPage();
+	        ButterKnife.inject(this);
+	        picture.setAdapter(adapter = new PictureAdapter());
+	    }
+	
+	    @Override
+	    public void setData(PlaceDetail data) {
+	        getExpansion().dismissProgressPage();
+	        commentCount.setText(data.getEvaluateCount()+"");
+	        score.setScore(data.getScore());
+	        scoreText.setText(data.getScore() + "");
+	        address.setText(data.getAddress());
+	        fishType.setText(data.getFishType());
+	        tel.setText(data.getTel());
+	        price.setText("人均消费:" + data.getCost() + "元");
+	        content.setText(data.getContent());
+	        adapter.setPath(data.getPicture());
+	    }
+	}
+
+Presenter：
+
+	public class PlaceDetailPresenter extends BeamDataActivityPresenter<PlaceDetailActivity,PlaceDetail> {
+	
+	    @Override
+	    protected void onCreate(PlaceDetailActivity view, Bundle savedState) {
+	        super.onCreate(view, savedState);
+	        PlaceModel.getInstance().getPlaceDetail(getView().getIntent().getIntExtra("id",0)).subscribe(this);
+	    }
+	}
