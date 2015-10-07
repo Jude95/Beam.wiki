@@ -1,4 +1,5 @@
-最基本的双向注入Activity与Fragment。无任何其他任何功能。建议使用本类的拓展类。   
+最基本的双向注入Activity与Fragment。无任何其他任何功能。建议使用BeamBaseActivity而不是直接使用BeamAppCompatActivity。  
+   
 **需要填上Presenter泛型与Presenter的注解**
 
     @RequiresPresenter(QuestionPresenter.class)
@@ -19,13 +20,21 @@ Activity在很多情况下会意外退出。比如反转屏幕，内存不足。
 先自己实现`ActivityLifeCycleDelegate`这个类.在里面有Activity的大部分回调。  
 ![life](https://raw.githubusercontent.com/Jude95/Beam/master/image/activity_life.png)  
 
-`Beam.registerActivityLifetCyclerDelegate(MineActivityLifeCycleDelegate.class)`  
+        Beam.setActivityLifeCycleDelegateProvider(new ActivityLifeCycleDelegateProvider() {
+                    @Override
+                    public ActivityLifeCycleDelegate createActivityLifeCycleDelegate(Activity activity) {
+                        return new MyActivityDelegate(activity);
+                    }
+                });
+
 一旦你填写了你的Delegate的class。每个Activity都会持有你的Delegate实例。并在相应的生命周期回调你的方法。  
 在你的`ActivityLifeCycleDelegate`中使用`getContext()`获取Context。  
 **示例**  
 
     public class MineActivityLifeCycleDelegate extends ActivityLifeCycleDelegate {
-    
+        public ActivityDelegate(Activity act) {
+            super(act);
+        }
         @Override
         protected void onCreate(Bundle savedInstanceState) {
             super.onCreate(savedInstanceState);
