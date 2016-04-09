@@ -14,35 +14,39 @@ EasyRecyclerView的思想特性用法请看它的[README](https://github.com/Jud
 
 ##API
 **Activity&Fragment** 
- 
-###两个面向Presenter的接口  
-1. `stopRefresh()`停止刷新(仅UI)  
-2. `showError()`显示全屏的加载错误页面  
- 
-###三个回调  
-3.
+###提供ViewHolder
+`protected abstract BaseViewHolder getViewHolder(ViewGroup parent,int viewType);`实现这个方法。返回你的ViewHolder。
+
+
+###页面的配置  
+
+1.
 
     public int getLayout(){
         return 0;
     }
-提供供显示的layout。当你需要在View中添加修改布局的时候。重写这个方法返回你的layout。注意将你的EasyRecyclerView的id设置为
+重写这个方法可以提供供显示的layout。当你需要在View中添加修改布局的时候。重写这个方法返回你的layout。注意将你的EasyRecyclerView的id设置为
 `recycler`  
-4.
+2.
 
     protected ListConfig getConfig(){
         return new ListConfig();
     }
-返回页面的设置。ListConfig提供了大量的自定义属性。并支持链式调用。在这里设置整个页面的配置。  
+重写这个方法可以在这里设置整个页面的配置。ListConfig提供了大量的自定义属性。并支持链式调用。  
 最主要的就是`setRefreshAble(true)`（是否开启下拉刷新）`setLoadmoreAble(true)`（是否开启加载更多）`setNoMoreAble(true)`（是否显示没有更多）这3个设置。其他的设置太多,,看函数名猜吧。。  
 `ListConfig.setDefaultListConfig(ListConfig config)`方法给全局设置默认的ListConfig。
 
-5.
+3.
 
     public int getViewType(int position){
         return 0;
     }
-一定不要用一个ViewHolder控制显示2套UI。分成2个ViewHolder写。在这里根据position区分不同的View类型。在getViewHolder中根据传入的viewtype返回不同的ViewHolder。
+重写这个方法可以控制ViewType。一定不要用一个ViewHolder控制显示2套UI。分成2个ViewHolder写。在这里根据position区分不同的View类型。在getViewHolder中根据传入的viewtype返回不同的ViewHolder。
 
+###面向Presenter的API  
+1. `stopRefresh()`停止刷新(仅UI)  
+2. `showError()`显示全屏的加载错误页面  
+3. `EasyRecyclerView getListView()`获取EasyRecyclerView示例进行更多操作。
 
 **Presenter**  
 在View层开启了下拉刷新和加载更多后。Presenter的这2个方法就在相应事件开始时被回调。在这里去进行你的数据加载。
@@ -64,12 +68,12 @@ EasyRecyclerView的思想特性用法请看它的[README](https://github.com/Jud
 
     @Override
     public void onLoadMore() {
-        BlogModel.getInstance().getSeed(0,getCurPage()).unsafeSubscribe(getMoreSubscriber());
+        BlogModel.getInstance().getSeed(id,getCurPage()).unsafeSubscribe(getMoreSubscriber());
     }
 
     @Override
     public void onRefresh() {
-        BlogModel.getInstance().getSeed(0,0).unsafeSubscribe(getRefreshSubscriber());
+        BlogModel.getInstance().getSeed(id,0).unsafeSubscribe(getRefreshSubscriber());
     }
 
 ##示例
@@ -146,12 +150,12 @@ EasyRecyclerView的思想特性用法请看它的[README](https://github.com/Jud
         @Override
         protected void onCreate(QuestionActivity view, Bundle savedState) {
             super.onCreate(view, savedState);
-            onRefresh();
+            onRefresh();//一般启动时需要自己手动开始刷新
         }
     
                 @Override
         public void onLoadMore() {
-            QuestionModel.getInstance().getQuestions(getCurPage()).subscribe(getMoreSubscriber());
+            QuestionModel.getInstance().getQuestions(getCurPage()).unsafeSubscribe(getMoreSubscriber());
         }
 
         @Override
