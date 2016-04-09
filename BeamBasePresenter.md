@@ -34,7 +34,7 @@ Presenter与View一一对应。负责处理View的逻辑与数据。
 在任意地方都可以调用`getView()`来获取对应的Activity。
 
 ###一种很常见的场景
-将一个Id或者一个Parcelable数据传给1个Activity。
+将一个Id或者一个Parcelable数据传给1个Activity。  
 `public void startActivity(Intent intent)`  
 `public void startActivity(Class<? extends Activity> clazz)`  
 `public void startActivityWithData(String id,Class<? extends Activity> clazz)`  
