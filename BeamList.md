@@ -44,8 +44,8 @@ EasyRecyclerView的思想特性用法请看它的[README](https://github.com/Jud
 重写这个方法可以控制ViewType。一定不要用一个ViewHolder控制显示2套UI。分成2个ViewHolder写。在这里根据position区分不同的View类型。在getViewHolder中根据传入的viewtype返回不同的ViewHolder。
 
 #####面向Presenter的API  
-1. `stopRefresh()`停止刷新(仅UI)  
-2. `showError()`显示全屏的加载错误页面  
+1. `void stopRefresh()`停止刷新(仅UI)  
+2. `void showError()`显示全屏的加载错误页面  
 3. `EasyRecyclerView getListView()`获取EasyRecyclerView示例进行更多操作。
 
 ###Presenter 
