@@ -13,13 +13,13 @@ EasyRecyclerView的思想特性用法请看它的[README](https://github.com/Jud
 ![list](https://raw.githubusercontent.com/Jude95/Beam/master/image/list.png)
 
 ##API
-**Activity&Fragment** 
-###提供ViewHolder
-`protected abstract BaseViewHolder getViewHolder(ViewGroup parent,int viewType);`实现这个方法。返回你的ViewHolder。
+###Activity&Fragment
+#####提供ViewHolder
+`protected abstract BaseViewHolder getViewHolder(ViewGroup parent,int viewType);`  
+必须实现这个方法。返回你的ViewHolder。
 
 
-###页面的配置  
-
+#####页面的配置  
 1.
 
     public int getLayout(){
@@ -43,12 +43,12 @@ EasyRecyclerView的思想特性用法请看它的[README](https://github.com/Jud
     }
 重写这个方法可以控制ViewType。一定不要用一个ViewHolder控制显示2套UI。分成2个ViewHolder写。在这里根据position区分不同的View类型。在getViewHolder中根据传入的viewtype返回不同的ViewHolder。
 
-###面向Presenter的API  
+#####面向Presenter的API  
 1. `stopRefresh()`停止刷新(仅UI)  
 2. `showError()`显示全屏的加载错误页面  
 3. `EasyRecyclerView getListView()`获取EasyRecyclerView示例进行更多操作。
 
-**Presenter**  
+###Presenter 
 在View层开启了下拉刷新和加载更多后。Presenter的这2个方法就在相应事件开始时被回调。在这里去进行你的数据加载。
 
     @Override
@@ -62,7 +62,7 @@ EasyRecyclerView的思想特性用法请看它的[README](https://github.com/Jud
 
 数据加载返回后。调用`getAdapter()`即可获取到RecyclerArrayAdapter。然后这个Adapter任你处理。他的特性请去[EasyRecyclerView](https://github.com/Jude95/EasyRecyclerView)看看。
 
-**Rx订阅**  
+#####Rx订阅
 同样支持Rx订阅。`getRefreshSubscriber()`与`getMoreSubscriber()`返回2个Subscriber。只需将刷新与加载更多的返回绑定到对应的Subscriber即可自动处理一系列业务逻辑。如果使用了加载更多，会自动管理页数，从0开始。getCurPage()获取当前页数。  
 一定要使用**unsafeSubscribe**
 
@@ -77,7 +77,7 @@ EasyRecyclerView的思想特性用法请看它的[README](https://github.com/Jud
     }
 
 ##示例
-**Activity**
+#####Activity
 
     @RequiresPresenter(QuestionPresenter.class)
     public class QuestionActivity extends BeamListActivity<QuestionPresenter,Question> {
@@ -100,7 +100,7 @@ EasyRecyclerView的思想特性用法请看它的[README](https://github.com/Jud
     
     }
 
-**ViewHolder**
+#####ViewHolder
 
     public class QuestionViewHolder extends BaseViewHolder<Question> {
         private TextView title;
@@ -144,7 +144,7 @@ EasyRecyclerView的思想特性用法请看它的[README](https://github.com/Jud
         }
     }
 
-**Presenter**
+#####Presenter
 
     public class QuestionPresenter extends BeamListActivityPresenter<QuestionActivity,Question> {
         @Override
