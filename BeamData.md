@@ -9,16 +9,23 @@ BeamDataFragment  &  BeamDataFragmentPresenter
 ##API
 **Activity&Fragment**
 重写以下2个方法：  
-`public void setData(M data){}`数据加载成功时回调。根据数据刷新UI。  
-`public void setError(Throwable e){}`数据加载失败时的回调。修改UI。
+`public void setData(M data){}`发布数据时，会回调这个方法。根据数据刷新UI。  
+`public void setError(Throwable e){}`发布错误时，会回调这个方法。修改UI。
 
 **Presenter**  
-`void publishObject(M data)`手动发布数据。可多次调用。如果发布时View没有注册。会等到View注册时再发布。  
-`void publishError(Throwable e)`发布错误，同上。
+发布数据：  
+`void setData(M data)`发布数据。可多次调用。如果发布时View没有注册。会等到View注册时再发布。  
+`M getData()`获取当前已发布的数据。  
+`void refresh()`重新发布当前数据，可以直接修改当前数据后刷新。  
+`void publishError(Throwable e)`发布错误。  
 
-**Rx订阅**  
-BeamDataActivityPresenter实现了Observer<M>在任何地方都可以，当发布时会自动通知View层  
-`PlaceModel.getInstance().getPlaceDetail().subscribe(this);`   
+使用RxJava可以直接把提供的Subscriber订阅到你的Observable  
+`Observable<M>.just(produceData()).unsafeSubscribe(getDataSubscriber());`   
+
+如果是数据直接从Intent传进来的。则会自动发布：  
+启动DataPresenter时会自动从Intent里读取并发布key为`BeamBasePresenter.KEY_DATA`的`Parcelable`对象。
+所以这种情景可以直接使用：  
+`void startActivityWithData(Parcelable data,Class<? extends Activity> clazz)`
 
 ##例子##
 Activity：
@@ -82,6 +89,6 @@ Presenter：
 	    @Override
 	    protected void onCreate(PlaceDetailActivity view, Bundle savedState) {
 	        super.onCreate(view, savedState);
-	        PlaceModel.getInstance().getPlaceDetail(getView().getIntent().getIntExtra("id",0)).subscribe(this);
+	        PlaceModel.getInstance().getPlaceDetail(getView().getIntent().getIntExtra("id",0)).unsafeSubscribe(getDataSubscriber());
 	    }
 	}
